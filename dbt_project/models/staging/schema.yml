@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_netflix_titles
+    description: "Títulos Netflix estandarizados"
+    columns:
+      - name: show_id
+        tests:
+          - unique
+          - not_null
+      - name: content_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Movie', 'TV Show']
+      - name: rating
+        tests:
+          - not_null
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_type
+    columns:
+      - name: type_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_country
+    columns:
+      - name: country_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_rating
+    columns:
+      - name: rating_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_genre
+    columns:
+      - name: genre_key
+        tests:
+          - unique
+          - not_null
