@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: fct_netflix_catalog
+    description: "Hechos a nivel título con claves foráneas a dimensiones"
+    columns:
+      - name: show_id
+        tests:
+          - unique
+          - not_null
+      - name: type_key
+        tests:
+          - relationships:
+              to: ref('dim_type')
+              field: type_key
+      - name: country_key
+        tests:
+          - relationships:
+              to: ref('dim_country')
+              field: country_key
+      - name: rating_key
+        tests:
+          - relationships:
+              to: ref('dim_rating')
+              field: rating_key
+      - name: genre_key
+        tests:
+          - relationships:
+              to: ref('dim_genre')
+              field: genre_key
+
+  - name: fct_netflix_monthly
+    description: "Agregado mensual para análisis y dashboard"
+    columns:
+      - name: title_count
+        tests:
+          - not_null
