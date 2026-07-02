@@ -1,0 +1,204 @@
+---
+alwaysApply: true
+---
+
+# Pipeline de Datos Integrado
+
+## Estructura del Pipeline (Data Pipeline)
+
+```text
+1. Ingesta
+   Polars → Carga del archivo CSV hacia DuckDB
+
+2. Transformación ELT
+   dbt Core → Modelos staging, dimensiones y tabla de hechos
+
+3. Orquestación
+   Prefect → Flow que ejecuta ingesta + dbt run
+
+4. Visualización
+   Plotly/Dash → Dashboard que consulta directamente DuckDB
+```
+
+### Stack Tecnológico
+
+- Polars
+- dbt Core 1.8+
+- DuckDB 0.10.2
+- Prefect 2.x
+- Plotly / Dash
+- Docker Compose
+
+> **Requisito:** El repositorio debe ejecutarse completamente mediante:
+
+```bash
+docker compose up
+```
+
+Sin configuración manual adicional.
+
+---
+
+# Modelo Multidimensional (Data Cube)
+
+Como parte del proyecto se debe identificar y documentar al menos un cubo de datos presente en la solución.
+
+## Dimensiones (Dimensions)
+
+Las dimensiones representan los ejes de análisis del cubo de datos.
+
+Ejemplos:
+
+- `dim_date` (Fecha)
+- `dim_customer` (Cliente)
+- `dim_product` (Producto)
+- `dim_geography` (Geografía)
+
+---
+
+## Medidas (Measures / Facts)
+
+Las medidas corresponden a los valores numéricos agregables.
+
+Ejemplos:
+
+- `sales` (Ventas)
+- `profit` (Utilidad)
+- `quantity` (Cantidad)
+- `discount` (Descuento)
+
+---
+
+## Tabla de Hechos (Fact Table)
+
+La tabla central del esquema estrella almacena las medidas y referencia las dimensiones mediante claves foráneas.
+
+Ejemplo:
+
+```text
+fct_orders
+```
+
+Contiene:
+
+- Foreign Keys hacia las dimensiones
+- Medidas del negocio
+
+---
+
+## Recomendación
+
+La definición del cubo de datos debe aparecer en:
+
+- README del repositorio (sección **Modelo Multidimensional**)
+
+Como evidencia se recomienda incluir el diagrama del esquema estrella generado mediante:
+
+```bash
+dbt docs generate
+```
+
+---
+
+# Requisitos Previos
+
+Antes de comenzar, asegúrese de contar con:
+
+- Dataset CSV disponible en el repositorio data/netflix_dataset.csv
+- Conocimientos de:
+  - Polars
+  - dbt Core
+  - DuckDB
+  - Prefect
+  - Plotly
+- Comprensión del modelo:
+  - Star Schema
+  - Data Cube
+
+---
+
+# Rúbrica de Evaluación (Actividad 3.8)
+
+## Puntaje Total
+
+**35 puntos**
+
+Escala de evaluación por criterio:
+
+| Puntaje | Nivel |
+|---------|--------|
+| 7 | Logrado |
+| 5 | Aceptable |
+| 4 | Insuficiente |
+| 0 | No logrado |
+
+---
+
+## Criterios de Evaluación
+
+### 1. Repositorio Git Público y Reproducibilidad
+
+| Nivel | Descripción |
+|--------|-------------|
+| **7 pts** | Repositorio público, README completo, pipeline ejecuta con `docker compose up`, historial con Conventional Commits. |
+| **5 pts** | Repositorio público, README básico, requiere uno o dos pasos manuales menores, commits sin convención consistente. |
+| **4 pts** | README incompleto, configuración manual significativa, pocos commits. |
+| **0 pts** | Repositorio privado o inexistente, pipeline no ejecuta. |
+
+---
+
+### 2. Ingesta con Polars
+
+| Nivel | Descripción |
+|--------|-------------|
+| **7 pts** | Script Polars lee CSV, valida tipos, maneja errores, escribe en DuckDB e integra con Prefect. |
+| **5 pts** | Carga CSV correctamente y escribe en DuckDB, pero sin validaciones o sin integración con Prefect. |
+| **4 pts** | Ingesta con errores menores o columnas incompletas. Sin integración con Prefect. |
+| **0 pts** | No existe ingesta con Polars o falla completamente. |
+
+---
+
+### 3. Transformación ELT con dbt + DuckDB (Incluye Cubo de Datos)
+
+| Nivel | Descripción |
+|--------|-------------|
+| **7 pts** | Modelos staging, al menos una dimensión y una fact table, tests de calidad, cubo documentado en README. |
+| **5 pts** | Modelos funcionales sin tests o documentación incompleta. Esquema estrella identificable. |
+| **4 pts** | Modelos con errores menores o estructura poco clara. Cubo definido superficialmente. |
+| **0 pts** | No existen modelos dbt o no ejecutan. No hay cubo de datos. |
+
+---
+
+### 4. Orquestación con Prefect
+
+| Nivel | Descripción |
+|--------|-------------|
+| **7 pts** | Flow ejecuta ingesta → dbt → dashboard. Logs visibles en Prefect UI. DAG coherente. |
+| **5 pts** | Ejecuta correctamente ingesta y dbt en secuencia. Sin activación automática del dashboard. |
+| **4 pts** | Prefect configura solo parte del flujo o presenta fallos intermitentes. |
+| **0 pts** | No existe orquestación con Prefect. |
+
+---
+
+### 5. Dashboard con Plotly/Dash
+
+| Nivel | Descripción |
+|--------|-------------|
+| **7 pts** | Dashboard funcional con al menos 3 visualizaciones, lectura desde DuckDB e interactividad. Disponible en localhost tras `docker compose up`. |
+| **5 pts** | Dashboard con 2 visualizaciones, lectura desde DuckDB e interactividad mínima. |
+| **4 pts** | Dashboard con una sola visualización, datos estáticos o errores menores. |
+| **0 pts** | No existe dashboard o no funciona desde Docker. |
+
+---
+
+# Resumen de Evaluación
+
+| Criterio | Puntaje Máximo |
+|----------|----------------|
+| Repositorio Git y Reproducibilidad | 7 pts |
+| Ingesta con Polars | 7 pts |
+| ELT con dbt + DuckDB | 7 pts |
+| Orquestación con Prefect | 7 pts |
+| Dashboard con Plotly/Dash | 7 pts |
+
+**Puntaje Total:** **35 puntos**
